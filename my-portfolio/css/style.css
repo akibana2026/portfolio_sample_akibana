@@ -1,0 +1,441 @@
+@charset "UTF-8";
+
+/* 共通部分
+------------------------------- */
+html {
+    font-size: 100%;
+}
+body {
+    font-family:
+        "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+        sans-serif;
+    line-height: 1.7;
+    color: #333; /* カフェのブラウンからダークグレーに変更 */
+}
+a {
+    text-decoration: none;
+    color: #007bff; /* リンクをブルーに */
+}
+a:hover {
+    text-decoration: underline;
+}
+img {
+    max-width: 100%;
+}
+
+li:hover{
+    text-decoration: underline;
+}
+
+
+/* レイアウト */
+.wrapper {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 1.5rem;
+}
+.align-center {
+    text-align: center;
+}
+
+/* 見出し */
+.font-english {
+    font-family: "Philosopher", sans-serif;
+    font-weight: normal;
+}
+.page-title,
+.heading-large,
+.heading-medium {
+    font-size: 3rem;
+    text-align: center;
+    color: #222;
+}
+.page-title {
+    margin-top: 2rem;
+    line-height: 1.4;
+    color: #fff; /* カバー画像の上の文字は白に */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.heading-large {
+    margin-bottom: 1rem;
+}
+
+/* ボタン */
+.btn {
+    display: inline-block;
+    font-size: 1.25rem;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 4px; /* ITっぽく少し角張らせる */
+    padding: 0.75rem 2rem;
+    transition: 0.3s;
+}
+.btn:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+    color: #fff;
+}
+
+.btn_2 {
+    display: inline-block;
+    font-size: 1.25rem;
+    background-color: rgb(0, 255, 128);
+    color: rgb(255, 128, 192);
+    border-radius: 10px; /* 丸みがあってかわいいですね */
+    padding: 0.60rem 10rem; /*縦横の幅変えました */
+    transition: 0s;
+}
+.btn_2:hover {
+    background-color: rgb(255, 255, 255);
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+
+/* ヘッダー
+------------------------------- */
+.page-header {
+    padding-top: 1rem;
+}
+.logo-text {
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.logo-text:hover {
+    text-decoration: none;
+    color: rgb(199, 199, 199);
+}
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-size: 1.25rem;
+    list-style: none;
+}
+.main-nav a {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.main-nav a:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* ヘッダーカバー画像
+------------------------------- */
+.cover {
+    height: 200px;
+
+	background: linear-gradient( /*linear-gradientでグラデーションをかける*/
+		to right,	/*右に向かって1の色から2の色まで*/
+		#343a40,
+        #6c757d
+	);
+}
+.sub-cover {
+    height: 200px;
+
+    background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        green,
+        cyan,
+        blue,
+        violet,
+        red
+    );
+
+    background-size: 800% 800%;	/*背景のサイズを引き伸ばし*/
+
+    animation: rainbow 6s linear infinite alternate;	/*下のanimationを呼び出している
+    6秒で1ループし、一定の速度で動く(linear要素)
+    altertnate→100%まで行ったら0%に向けて逆走する*/
+}
+
+@keyframes rainbow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+    /*アニメーションは背景色を動かしているだけで、見ている点が一定だから動いて見える。*/
+    
+}
+
+/* ※ 画像を用意する場合はここにPC等の背景画像のパスを指定します */
+/*
+.cover-home { background-image: url(../images/hero-home.jpg); }
+.cover-blog { background-image: url(../images/hero-blog.jpg); }
+.cover-works { background-image: url(../images/hero-works.jpg); }
+*/
+
+/* HOME (index)
+------------------------------- */
+.about {
+    max-width: 800px;
+    padding: 0 1.5rem;
+    margin: 4rem auto 4rem;
+}
+.about p {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.m3 {
+    position: relative;
+
+    font-size: 150%;
+
+    /* 青と水色の中間 */
+    color: #3399ff;
+
+    cursor: pointer;/*カーソルを載せられる要素であることを示している。*/
+}
+
+/* ツールチップ本体 */
+.m3::after {
+    content: attr(data-tooltip); /*index.html上のdata-tooltipを読み込んでいる*/
+
+    position: absolute;/*位置を自由に決める*/
+
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);/*中央ぞろえにする*/
+
+    background-color: #333;
+    color: white;
+
+    padding: 10px 14px;
+    border-radius: 6px;	/*表示される枠の角を丸くする*/
+
+    white-space: normal;      /* ←改行ルールを自然に */
+    width: max-content;       /* 横幅は内容基準 */
+    max-width: 300px;         /* 横長制限 */
+
+    line-height: 1.4;         /* 行間調整 */
+
+    opacity: 0;
+    visibility: hidden;	/*非表示にしている*/
+
+    transition: 0.3s;
+
+    text-align: left;
+}
+
+/* ホバー時 */
+.m3:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* BLOG (blog.html)
+------------------------------- */
+.post {
+    margin-bottom: 3rem;
+}
+.post-title {
+    font-weight: bold;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+.post-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+.post-cat {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+}
+.post-cat a {
+    color: #555;
+    background-color: #f1f3f5;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+}
+.post-cat a:hover {
+    background-color: #e9ecef;
+    text-decoration: none;
+}
+.post-date {
+    color: #888;
+    font-size: 0.875rem;
+}
+.post-thumbnail {
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ddd;
+}
+.post p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+h1.blog_title{
+	 padding:0 .4em .2em;
+    border-bottom: 3px dotted #2589d0;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+/* サイドバー */
+.side-menu {
+    list-style: none;
+    margin-bottom: 3rem;
+}
+.side-menu li {
+    border-bottom: 1px solid #eee;
+}
+.side-menu a {
+    color: #555;
+    display: block;
+    padding: 0.75rem 0;
+}
+.side-menu a:hover {
+    color: #007bff;
+    padding-left: 0.5rem;
+    transition: padding 0.3s;
+}
+
+/* WORKS (works.html)
+------------------------------- */
+.grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 4rem;
+}
+.item {
+    padding: .5em .7em;
+    border-left: 5px solid #2589d0;
+    border-bottom: 3px solid #d2d2d2;
+    background-color: #f2f2f2;
+    color: #333333;
+}
+.item:hover {
+    transform: translateY(-10px);
+    transition: transform 0.2s;	/*transition transformに変更すればtransformの時間も変えられる*/
+}
+.item img {
+    aspect-ratio: 16/9; /* アプリのスクショが映えるように16:9に変更 */
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    border: 1px solid #eee;
+}
+.item p {
+    font-size: 0.9rem;
+    color: #555;
+}
+.item strong {
+    color: #222;
+    font-size: 1.1rem;
+}
+
+
+/* フッター
+------------------------------- */
+.page-footer {
+    background-color: #f8f9fa; /* ダークトーンの背景画像からシンプルなライトグレーに変更 */
+    padding-top: 4rem;
+    border-top: 1px solid #eee;
+}
+.page-footer .heading-large {
+    font-size: 2rem;
+}
+.info {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: 0 1.5rem;
+    border-spacing: 0;
+}
+.info th,
+.info td {
+    border-bottom: 1px solid #ddd;
+}
+.info th {
+    text-align: left;
+    font-weight: bold;
+    padding: 1rem;
+    color: #555;
+    width: 30%;
+}
+.info td {
+    padding: 1rem 0;
+}
+.copyright {
+    background-color: #343a40;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 4rem;
+    color: #adb5bd;
+}
+
+.table_event {
+  border-collapse: collapse;
+  width: 95%;
+  max-width: 800px;
+  margin: 30px auto;
+}
+.table_event  th,
+.table_event  td {
+  border: 2px solid #fff;
+  background-color: #f1f7ff;
+  padding: 1em;
+}
+.table_event thead th {
+  background-color: #347ab7;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  width: 20%;
+  min-width: 4em;
+}
+
+/* デスクトップ版
+------------------------------- */
+@media (min-width: 800px) {
+    .page-title {
+        font-size: 4rem;
+    }
+    .heading-large {
+        font-size: 3rem;
+    }
+    .post-title {
+        font-size: 2.2rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .blog-contents {
+        display: flex;
+        justify-content: space-between;
+    }
+    .post {
+        width: 70%;
+    }
+    .sidebar {
+        width: 25%;
+    }
+    .sidebar .heading-medium {
+        text-align: left;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #333;
+        padding-bottom: 0.5rem;
+    }
+
+    .grid {
+        gap: 2.5rem;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
