@@ -282,6 +282,10 @@ h1.blog_title{
     background-color: #ffffff;
     color: #333333;
 }
+.formbox{
+	background-color: rgb(128, 255, 255);
+}
+
 
 /* サイドバー */
 .side-menu {
